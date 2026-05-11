@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACM — Guide de Présentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1829;
+    --navy-mid: #112240;
+    --navy-light: #1E3A5F;
+    --slate: #64748B;
+    --slate-light: #94A3B8;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F8F4ED;
+    --white: #FFFFFF;
+    --accent-blue: #3B82F6;
+    --accent-teal: #14B8A6;
+    --accent-rose: #F43F5E;
+    --accent-violet: #8B5CF6;
+    --border: rgba(201, 168, 76, 0.2);
+    --text-primary: #E8EDF2;
+    --text-secondary: #94A3B8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(11, 24, 41, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 100px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    font-weight: 900;
+    color: var(--white);
+    max-width: 800px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-bottom: 50px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--slate-light);
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 8px; }
+  .hero-meta span::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 80px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+
+  section:nth-child(even) {
+    background: rgba(255,255,255,0.015);
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 60px;
+    line-height: 1.8;
+  }
+
+  /* DEFINITION BLOCK */
+  .definition-block {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    padding: 40px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .definition-block p {
+    font-size: 1.1rem;
+    color: var(--cream);
+    line-height: 1.9;
+  }
+
+  .definition-block strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* QUOTE */
+  .analogy-quote {
+    border-left: 2px solid var(--gold);
+    padding: 20px 30px;
+    margin: 40px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--cream);
+    background: rgba(201, 168, 76, 0.04);
+  }
+
+  /* GRID LAYOUT */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 32px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: rgba(201, 168, 76, 0.15);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .card.accent-blue { border-top: 2px solid var(--accent-blue); }
+  .card.accent-teal { border-top: 2px solid var(--accent-teal); }
+  .card.accent-rose { border-top: 2px solid var(--accent-rose); }
+  .card.accent-violet { border-top: 2px solid var(--accent-violet); }
+  .card.accent-gold { border-top: 2px solid var(--gold); }
+
+  /* STEP PROCESS */
+  .steps-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gold);
+    background: var(--navy);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .step-line {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(var(--gold), rgba(201, 168, 76, 0.1));
+    margin: 8px 0;
+  }
+
+  .step:last-child .step-line { display: none; }
+
+  .step-content {
+    padding: 4px 0 48px 32px;
+  }
+
+  .step-title {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .step-desc {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  /* CODE / TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    margin: 20px 0;
+  }
+
+  .data-table th {
+    background: var(--navy-light);
+    color: var(--gold-light);
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.8rem;
+  }
+
+  .data-table td {
+    padding: 10px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+  }
+
+  .data-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .td-one {
+    background: rgba(20, 184, 166, 0.18) !important;
+    color: var(--accent-teal) !important;
+    font-weight: 600;
+  }
+
+  .td-zero {
+    color: rgba(100, 116, 139, 0.5) !important;
+  }
+
+  .td-name {
+    color: var(--white) !important;
+    font-weight: 600;
+    text-align: left !important;
+  }
+
+  .th-group-poste { background: rgba(59, 130, 246, 0.25) !important; color: #93C5FD !important; }
+  .th-group-niveau { background: rgba(20, 184, 166, 0.25) !important; color: #5EEAD4 !important; }
+
+  /* COMPARISON TABLE */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+  }
+
+  .comparison-table th {
+    background: var(--navy-light);
+    color: var(--gold-light);
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .comparison-table td {
+    padding: 14px 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  .comparison-table tr.highlight-row td {
+    background: rgba(201, 168, 76, 0.06);
+    color: var(--cream);
+  }
+
+  .comparison-table tr.highlight-row td:first-child {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .comparison-table tr:not(.highlight-row) td:first-child {
+    color: var(--accent-blue);
+    font-weight: 500;
+  }
+
+  /* INERTIA VIZ */
+  .inertia-bar-wrap {
+    margin-bottom: 16px;
+  }
+
+  .inertia-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .inertia-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .inertia-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+  }
+
+  /* PROFIL CARDS */
+  .profil-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profil-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .profil-a::before { background: var(--accent-blue); }
+  .profil-b::before { background: var(--accent-teal); }
+  .profil-c::before { background: var(--accent-violet); }
+
+  .profil-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    opacity: 0.15;
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .profil-card h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .profil-a h4 { color: var(--accent-blue); }
+  .profil-b h4 { color: var(--accent-teal); }
+  .profil-c h4 { color: var(--accent-violet); }
+
+  .profil-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .profil-card ul li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profil-card ul li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .profil-a ul li::before { background: var(--accent-blue); }
+  .profil-b ul li::before { background: var(--accent-teal); }
+  .profil-c ul li::before { background: var(--accent-violet); }
+
+  /* RULES / TIPS */
+  .rule-block {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .rule-block:hover { border-color: rgba(244, 63, 94, 0.4); }
+
+  .rule-block.ok { border-left: 3px solid var(--accent-teal); }
+  .rule-block.ok:hover { border-color: rgba(20, 184, 166, 0.4); }
+
+  .rule-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 24px;
+    text-align: center;
+    font-style: normal;
+  }
+
+  .rule-block h4 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .rule-block p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* MNEMONIC */
+  .mnemonic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin: 30px 0;
+  }
+
+  .mnemonic-cell {
+    background: var(--navy-mid);
+    padding: 24px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+  }
+
+  .mnemonic-cell:hover { background: var(--navy-light); }
+
+  .mnemonic-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .mnemonic-word {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ANALOGY SCENARIO */
+  .scenario-box {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 40px;
+    margin: 30px 0;
+    position: relative;
+  }
+
+  .scenario-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: rgba(201, 168, 76, 0.12);
+    line-height: 1;
+  }
+
+  .scenario-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .scenario-box p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 12px;
+  }
+
+  .scenario-box strong { color: var(--cream); font-weight: 500; }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: rgba(201, 168, 76, 0.06);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    padding: 24px 30px;
+    margin: 30px 0;
+    font-size: 0.95rem;
+    color: var(--cream);
+    line-height: 1.8;
+  }
+
+  .insight-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* FORMULA */
+  .formula {
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent-teal);
+    margin: 20px 0;
+    display: inline-block;
+    letter-spacing: 0.02em;
+  }
+
+  /* AXIS VISUALIZATION */
+  .axis-container {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 40px;
+    margin: 30px 0;
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .axis-h, .axis-v {
+    position: absolute;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .axis-h {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    left: 0;
+  }
+
+  .axis-v {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+  }
+
+  .axis-label {
+    position: absolute;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--slate-light);
+  }
+
+  .point {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: default;
+    transition: transform 0.2s;
+  }
+
+  .point:hover { transform: translate(-50%, -50%) scale(1.3); }
+
+  .point-modal {
+    width: 36px;
+    height: 36px;
+    background: rgba(201, 168, 76, 0.2);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.65rem;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .point-indiv {
+    width: 10px;
+    height: 10px;
+    background: rgba(59, 130, 246, 0.6);
+    border: 1px solid var(--accent-blue);
+  }
+
+  .axis-annot {
+    position: absolute;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+
+  .footer-meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    font-weight: 600;
+  }
+
+  .badge-blue { background: rgba(59, 130, 246, 0.15); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.3); }
+  .badge-teal { background: rgba(20, 184, 166, 0.15); color: #5EEAD4; border: 1px solid rgba(20, 184, 166, 0.3); }
+  .badge-gold { background: rgba(201, 168, 76, 0.15); color: var(--gold-light); border: 1px solid rgba(201, 168, 76, 0.3); }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 40px 0;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1, .hero-subtitle, .hero-meta {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-subtitle { animation-delay: 0.1s; }
+  .hero-meta { animation-delay: 0.2s; }
+
+  .warn-block {
+    background: rgba(244, 63, 94, 0.06);
+    border-left: 3px solid var(--accent-rose);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .warn-block h4 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #FB7185;
+    margin-bottom: 6px;
+  }
+
+  .warn-block p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero, section, footer { padding-left: 24px; padding-right: 24px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .mnemonic-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">ACM</div>
+  <ul class="nav-links">
+    <li><a href="#definition">Definition</a></li>
+    <li><a href="#analogie">Analogie</a></li>
+    <li><a href="#processus">Processus</a></li>
+    <li><a href="#exemple">Exemple</a></li>
+    <li><a href="#interpretation">Interpretation</a></li>
+    <li><a href="#comparaison">Comparaison</a></li>
+    <li><a href="#erreurs">Erreurs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grid-bg"></div>
+  <p class="hero-eyebrow">Guide de Presentation — Master TDTS</p>
+  <h1>Analyse des<br><em>Correspondances</em><br>Multiples</h1>
+  <p class="hero-subtitle">Une methode statistique exploratoire pour reveler les structures cachees dans des donnees qualitatives — et les rendre visibles d'un seul regard.</p>
+  <div class="hero-meta">
+    <span>Variables qualitatives</span>
+    <span>Visualisation 2D/3D</span>
+    <span>Profils types</span>
+  </div>
+</div>
+
+<!-- DEFINITION -->
+<section id="definition">
+  <p class="section-label">01 — Definition</p>
+  <h2 class="section-title">Qu'est-ce que l'ACM ?</h2>
+  <p class="section-intro">Avant d'expliquer la methode a quelqu'un, il faut d'abord soi-meme la comprendre avec precision. Voici la definition et ses composantes fondamentales.</p>
+
+  <div class="definition-block">
+    <p>L'ACM est une <strong>methode statistique exploratoire</strong> qui transforme un ensemble de variables qualitatives (categories) en une representation visuelle en 2 ou 3 dimensions. Elle revele les <strong>associations entre categories</strong>, identifie des <strong>profils types</strong> et fait apparaitre des <strong>structures cachees</strong> que les tableaux bruts ne permettent pas de voir.</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card accent-blue">
+      <div class="card-number">01</div>
+      <div class="card-title">Variables</div>
+      <p>Des caracteristiques <strong>qualitatives</strong> (categories, non des nombres) : Poste, Niveau, Sexe, Type de profil.</p>
+    </div>
+    <div class="card accent-teal">
+      <div class="card-number">02</div>
+      <div class="card-title">Individus</div>
+      <p>Les observations etudiees : joueurs, athletes, clients, repondants a un questionnaire.</p>
+    </div>
+    <div class="card accent-violet">
+      <div class="card-number">03</div>
+      <div class="card-title">Modalites</div>
+      <p>Les categories de chaque variable. Pour "Poste" : Passeur, Attaquant, Central, Libero.</p>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-number">04</div>
+      <div class="card-title">Axes Factoriels</div>
+      <p>Les dimensions du graphique final, chacune capturant une portion de la variance totale.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">Relation avec l'ACP</span>
+    Si vous connaissez l'Analyse en Composantes Principales (ACP) — qui travaille sur des variables <em>quantitatives</em> comme la taille, le poids ou la vitesse — l'ACM est son equivalent direct pour les variables <em>qualitatives</em>. La logique est identique : reduire la complexite, visualiser les structures. Seule la nature des donnees change.
+  </div>
+</section>
+
+<!-- ANALOGIE -->
+<section id="analogie">
+  <p class="section-label">02 — Analogie</p>
+  <h2 class="section-title">L'explication sans jargon</h2>
+  <p class="section-intro">La meilleure facon d'expliquer l'ACM a quelqu'un sans formation statistique est de passer par une analogie convaincante. En voici deux, selon votre audience.</p>
+
+  <div class="analogy-quote">
+    "Imaginez que vous voulez creer une carte geographique de vos joueurs — non pas selon leur position physique, mais selon leurs caracteristiques. L'ACM cree cette carte."
+  </div>
+
+  <div class="grid-2">
+    <div class="scenario-box">
+      <div class="scenario-title">Analogie 1 — La Carte Geographique (audience sportive)</div>
+      <p>Un entraîneur connait 20 joueuses. Pour chacune : son <strong>poste</strong>, sa <strong>morphologie</strong>, son <strong>style de jeu</strong>, son <strong>experience</strong>.</p>
+      <p>Faire des tableaux Excel, c'est possible — mais avec 20 joueuses et 4 caracteristiques, les tendances sont invisibles. L'ACM cree une "carte" ou les joueuses qui se ressemblent sont proches, et celles qui sont differentes s'eloignent.</p>
+      <p>Le resultat : vous <strong>voyez d'un coup d'oeil</strong> les familles de joueuses, sans lire une seule formule.</p>
+    </div>
+
+    <div class="scenario-box">
+      <div class="scenario-title">Analogie 2 — Le Restaurant (audience generale)</div>
+      <p>Un restaurant veut comprendre ses 100 clients. Pour chacun : <strong>age</strong> (Jeune/Adulte/Senior), <strong>preference</strong> (Viande/Poisson/Vege), <strong>frequence</strong> (Occasionnel/Regulier), <strong>budget</strong> (Eco/Moyen/Premium).</p>
+      <p>L'ACM produit une "carte des clients" qui revele automatiquement :</p>
+      <p><strong>Haut droite :</strong> Seniors, Poisson, Reguliers, Premium — le client fidele.<br>
+      <strong>Bas gauche :</strong> Jeunes, Vegeta, Occasionnel, Eco — l'etudiant de passage.</p>
+      <p>Le restaurant peut alors adapter son offre a chaque profil distinct.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-label">Ce que l'ACM ne fait PAS</span>
+    L'ACM ne predit pas l'avenir. Elle ne prouve pas de causalite. Si "Attaquant" et "Puissance" apparaissent proches sur le graphique, cela signifie qu'ils sont souvent associes dans les donnees — pas que l'un cause l'autre. L'ACM est un outil d'exploration, pas de prediction.
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section id="processus">
+  <p class="section-label">03 — Processus</p>
+  <h2 class="section-title">Les 4 etapes de l'ACM</h2>
+  <p class="section-intro">L'ACM suit un processus mathematique rigoureux en quatre etapes sequentielles. Voici comment l'expliquer, de la donnee brute au graphique final.</p>
+
+  <div class="steps-container">
+
+    <!-- Etape 1 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Construction du Tableau Disjonctif Complet</div>
+        <div class="step-desc">
+          Les donnees categories sont transformees en un tableau binaire (0/1). Chaque modalite devient une colonne. Un individu recoit "1" s'il possede la modalite, "0" sinon. Chaque individu a exactement un "1" par variable.
+        </div>
+
+        <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;font-weight:600;">Donnees initiales</p>
+
+        <table class="data-table" style="margin-bottom:24px;max-width:380px;">
+          <thead>
+            <tr>
+              <th>Joueur</th>
+              <th>Poste</th>
+              <th>Niveau</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-name">Ali</td><td>Attaquant</td><td>Expert</td></tr>
+            <tr><td class="td-name">Sara</td><td>Passeur</td><td>Debutant</td></tr>
+            <tr><td class="td-name">Karim</td><td>Attaquant</td><td>Intermediaire</td></tr>
+            <tr><td class="td-name">Fatima</td><td>Passeur</td><td>Expert</td></tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;font-weight:600;">Transformation en tableau 0/1</p>
+
+        <table class="data-table" style="max-width:640px;">
+          <thead>
+            <tr>
+              <th></th>
+              <th colspan="2" class="th-group-poste">POSTE</th>
+              <th colspan="3" class="th-group-niveau">NIVEAU</th>
+            </tr>
+            <tr>
+              <th>Joueur</th>
+              <th class="th-group-poste">Attaquant</th>
+              <th class="th-group-poste">Passeur</th>
+              <th class="th-group-niveau">Expert</th>
+              <th class="th-group-niveau">Debutant</th>
+              <th class="th-group-niveau">Intermediaire</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-name">Ali</td><td class="td-one">1</td><td class="td-zero">0</td><td class="td-one">1</td><td class="td-zero">0</td><td class="td-zero">0</td></tr>
+            <tr><td class="td-name">Sara</td><td class="td-zero">0</td><td class="td-one">1</td><td class="td-zero">0</td><td class="td-one">1</td><td class="td-zero">0</td></tr>
+            <tr><td class="td-name">Karim</td><td class="td-one">1</td><td class="td-zero">0</td><td class="td-zero">0</td><td class="td-zero">0</td><td class="td-one">1</td></tr>
+            <tr><td class="td-name">Fatima</td><td class="td-zero">0</td><td class="td-one">1</td><td class="td-one">1</td><td class="td-zero">0</td><td class="td-zero">0</td></tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:14px;">Nombre de colonnes = Somme des modalites de toutes les variables. Ici : 2 (Poste) + 3 (Niveau) = <span style="color:var(--gold);font-weight:600;">5 colonnes</span>.</p>
+      </div>
+    </div>
+
+    <!-- Etape 2 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Calcul des Distances Chi-deux (chi2)</div>
+        <div class="step-desc">
+          L'ACM ne mesure pas la distance ordinaire (euclidienne) entre les individus. Elle utilise la <strong>distance du chi-deux</strong>, qui donne plus de poids aux modalites rares et moins aux modalites tres frequentes.
+        </div>
+
+        <div class="grid-2" style="max-width:700px;">
+          <div class="card">
+            <div class="card-title">Modalites Frequentes</div>
+            <p>Exemple : "Droitier" dans une equipe. Comme presque tout le monde l'est, partager cette caracteristique ne revele pas grand-chose. Elle pese <strong>moins dans le calcul</strong>.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Modalites Rares</div>
+            <p>Exemple : "Gaucher". Peu de joueurs le sont, donc partager cette caracteristique est <strong>tres discriminant</strong>. Elle pese davantage dans la distance.</p>
+          </div>
+        </div>
+
+        <div class="insight" style="margin:0;">
+          <span class="insight-label">Intuition cle</span>
+          Deux individus sont consideres similaires s'ils partagent des modalites <em>rares</em>. L'ACM valorise ce qui distingue, pas ce qui est commun a tous.
+        </div>
+      </div>
+    </div>
+
+    <!-- Etape 3 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Decomposition en Axes Factoriels</div>
+        <div class="step-desc">
+          A partir du tableau disjonctif et des distances chi-deux, l'ACM cherche les "directions" qui separent le mieux les individus. Ces directions — les axes factoriels — sont orthogonales (perpendiculaires) entre elles.
+        </div>
+
+        <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:16px;">Chaque axe capture un pourcentage de l'<strong style="color:var(--cream);">inertie totale</strong> (l'equivalent de la variance). Plus ce pourcentage est eleve, plus l'axe est informatif.</p>
+
+        <div style="max-width:500px;margin-bottom:28px;">
+          <div class="inertia-bar-wrap">
+            <div class="inertia-label"><span>Axe 1</span><span style="color:var(--gold);">35%</span></div>
+            <div class="inertia-bar"><div class="inertia-fill" style="width:35%;background:linear-gradient(90deg,var(--gold),var(--gold-light));"></div></div>
+          </div>
+          <div class="inertia-bar-wrap">
+            <div class="inertia-label"><span>Axe 2</span><span style="color:var(--accent-teal);">22%</span></div>
+            <div class="inertia-bar"><div class="inertia-fill" style="width:22%;background:linear-gradient(90deg,var(--accent-teal),#2DD4BF);"></div></div>
+          </div>
+          <div class="inertia-bar-wrap">
+            <div class="inertia-label"><span>Axe 3</span><span style="color:var(--accent-blue);">15%</span></div>
+            <div class="inertia-bar"><div class="inertia-fill" style="width:15%;background:linear-gradient(90deg,var(--accent-blue),#60A5FA);"></div></div>
+          </div>
+          <div style="margin-top:12px;padding:12px 16px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);font-size:0.83rem;color:var(--cream);">
+            Axes 1+2 = 57% d'inertie — <strong style="color:var(--gold);">Excellente representation 2D</strong> (seuil : 40%)
+          </div>
+        </div>
+
+        <div class="grid-3" style="max-width:700px;">
+          <div class="card" style="padding:20px;">
+            <div class="card-title">Seuil Excellent</div>
+            <p>Axes 1+2 > 40% : representation 2D fiable et exploitable directement.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div class="card-title">Seuil Acceptable</div>
+            <p>Axes 1+2 entre 25–40% : acceptable, mais envisager l'axe 3.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div class="card-title">Seuil Insuffisant</div>
+            <p>Axes 1+2 < 25% : revoir les variables ou ajouter un troisieme axe.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Etape 4 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">4</div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Projection et Graphique Simultane</div>
+        <div class="step-desc">
+          La particularite fondamentale de l'ACM : individus ET modalites sont projetes sur les <strong>memes axes</strong>. Un seul graphique contient toute l'information. C'est ce qu'on appelle le "graphique simultane" ou "biplot".
+        </div>
+
+        <!-- Axis visualization -->
+        <div class="axis-container">
+          <div class="axis-h"></div>
+          <div class="axis-v"></div>
+
+          <div class="axis-label" style="bottom:12px;left:52%;transform:translateX(-50%);">Axe 1 — 35% inertie</div>
+          <div class="axis-label" style="top:50%;left:8px;transform:translateY(-50%) rotate(-90deg);white-space:nowrap;">Axe 2 — 22%</div>
+
+          <!-- Modalites -->
+          <div class="point point-modal" style="top:28%;left:72%;" title="Attaquant">Att.</div>
+          <div class="point point-modal" style="top:62%;left:30%;" title="Passeur">Pass.</div>
+          <div class="point point-modal" style="top:32%;left:65%;" title="Puissance">Pssn.</div>
+          <div class="point point-modal" style="top:58%;left:35%;" title="Technique">Tech.</div>
+          <div class="point point-modal" style="top:40%;left:60%;" title="Athletique">Athl.</div>
+          <div class="point point-modal" style="top:55%;left:42%;" title="Elance">Elanc.</div>
+          <div class="point point-modal" style="top:72%;left:55%;" title="Libero">Lib.</div>
+          <div class="point point-modal" style="top:20%;left:48%;" title="Expert">Exp.</div>
+
+          <!-- Individus -->
+          <div class="point point-indiv" style="top:30%;left:70%;"></div>
+          <div class="point point-indiv" style="top:25%;left:67%;"></div>
+          <div class="point point-indiv" style="top:35%;left:74%;"></div>
+          <div class="point point-indiv" style="top:60%;left:28%;"></div>
+          <div class="point point-indiv" style="top:65%;left:33%;"></div>
+          <div class="point point-indiv" style="top:55%;left:31%;"></div>
+          <div class="point point-indiv" style="top:50%;left:50%;"></div>
+          <div class="point point-indiv" style="top:44%;left:53%;"></div>
+
+          <div class="axis-annot" style="top:16%;right:4%;color:var(--gold);font-size:0.7rem;">Modalites</div>
+          <div class="axis-annot" style="bottom:16%;right:4%;color:#93C5FD;font-size:0.7rem;">Individus</div>
+        </div>
+
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="card" style="padding:20px;">
+            <div class="card-title">Modalites proches</div>
+            <p>Deux modalites proches sur le graphique sont frequemment associees dans les donnees. Ex: "Attaquant" et "Puissance".</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div class="card-title">Individu proche d'une modalite</div>
+            <p>Un individu situe pres d'une modalite possede cette caracteristique ou y est fortement associe.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div class="card-title">Modalite au centre</div>
+            <p>Une modalite proche du centre est peu discriminante — elle est partagee par beaucoup d'individus tres differents.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXEMPLE PRATIQUE -->
+<section id="exemple">
+  <p class="section-label">04 — Exemple Pratique</p>
+  <h2 class="section-title">Volleyball U18 — FUS Rabat</h2>
+  <p class="section-intro">Un cas concret pour ancrer la methode. 20 joueuses U18, 4 variables qualitatives. Voici ce que revele l'ACM.</p>
+
+  <div class="grid-2" style="margin-bottom:40px;align-items:start;">
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:16px;font-weight:600;">Variables analysees</p>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Variable</th><th>Modalites</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Poste</td><td>Passeur / Attaquant / Central / Libero</td></tr>
+          <tr><td>Morphologie</td><td>Elancee / Athletique / Compacte</td></tr>
+          <tr><td>Style de jeu</td><td>Technique / Puissance / Mixte</td></tr>
+          <tr><td>Experience</td><td>moins de 2 ans / 2–4 ans / plus de 4 ans</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight" style="height:fit-content;">
+      <span class="insight-label">Regles minimales pour cette analyse</span>
+      20 joueuses x 4 variables = tableau de 20 lignes et 13 colonnes (4+3+3+3 modalites). Pour une ACM robuste, il faudrait idealement 100+ observations. Ici c'est un exemple pedagogique — en pratique, elargir l'echantillon renforce la fiabilite statistique.
+    </div>
+  </div>
+
+  <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:24px;font-weight:600;">Trois profils types emergents</p>
+
+  <div class="grid-3">
+    <div class="profil-card profil-a">
+      <div class="profil-letter">A</div>
+      <h4>Profil A — Droite du graphique</h4>
+      <ul>
+        <li>Poste : Attaquant</li>
+        <li>Morphologie : Athletique</li>
+        <li>Style de jeu : Puissance</li>
+        <li>Experience : Elevee (plus de 4 ans)</li>
+      </ul>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--text-secondary);">Profil physique marque, jeu oriente vers la force. Les Attaquantes se regroupent naturellement ici.</p>
+    </div>
+
+    <div class="profil-card profil-b">
+      <div class="profil-letter">B</div>
+      <h4>Profil B — Haut du graphique</h4>
+      <ul>
+        <li>Poste : Passeur</li>
+        <li>Morphologie : Elancee</li>
+        <li>Style de jeu : Technique</li>
+        <li>Experience : Variable</li>
+      </ul>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--text-secondary);">Morphologie adaptee au poste, jeu base sur la precision et la lecture du jeu.</p>
+    </div>
+
+    <div class="profil-card profil-c">
+      <div class="profil-letter">C</div>
+      <h4>Profil C — Gauche du graphique</h4>
+      <ul>
+        <li>Poste : Libero</li>
+        <li>Morphologie : Compacte</li>
+        <li>Style de jeu : Mixte</li>
+        <li>Experience : Tres elevee</li>
+      </ul>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--text-secondary);">Profil defensif, agilite et experience compensent la taille. Stabilite et lecture defensive dominent.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:20px;font-weight:600;">Applications directes pour l'entraîneur</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Recrutement cible</div>
+      <p>Reperer les profils manquants dans l'effectif. Si le Profil B (Passeur-Technique) est sous-represente, orienter le recrutement vers ce type.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Entrainements adaptes</div>
+      <p>Programme force et physique pour le Profil A. Programme technique et lecture du jeu pour le Profil B. Approches differenciees par groupe.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Detection d'atypiques</div>
+      <p>Une joueuse isolee sur le graphique, loin de tous les profils, est un cas unique. Opportunite de comprendre et d'exploiter sa singularite.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERPRETATION -->
+<section id="interpretation">
+  <p class="section-label">05 — Interpretation</p>
+  <h2 class="section-title">Lire un graphique ACM</h2>
+  <p class="section-intro">Savoir produire un graphique ACM ne suffit pas : il faut savoir le lire avec rigueur. Voici les regles systematiques d'interpretation.</p>
+
+  <div class="grid-2">
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:20px;font-weight:600;">Regles de lecture des distances</p>
+
+      <div class="rule-block ok">
+        <span class="rule-icon" style="color:var(--accent-teal)">—</span>
+        <div>
+          <h4>Modalites proches = Souvent associees</h4>
+          <p>Si "Attaquant" et "Puissance" sont proches sur le graphique, c'est que dans les donnees, ces deux caracteristiques apparaissent frequemment ensemble chez les memes individus.</p>
+        </div>
+      </div>
+
+      <div class="rule-block ok">
+        <span class="rule-icon" style="color:var(--accent-teal)">—</span>
+        <div>
+          <h4>Modalites opposees = Profils antagonistes</h4>
+          <p>Si "Technique" et "Puissance" sont de part et d'autre du graphique, ce sont des profils qui ne coexistent pas — les individus sont clairement de l'un ou de l'autre type.</p>
+        </div>
+      </div>
+
+      <div class="rule-block ok">
+        <span class="rule-icon" style="color:var(--accent-teal)">—</span>
+        <div>
+          <h4>Modalite au centre = Peu discriminante</h4>
+          <p>Une modalite proche de l'origine du graphique est partagee par des individus tres differents. Elle ne "separe" pas les groupes et est donc peu informative pour caracteriser les profils.</p>
+        </div>
+      </div>
+
+      <div class="rule-block ok">
+        <span class="rule-icon" style="color:var(--accent-teal)">—</span>
+        <div>
+          <h4>Modalite en peripherie = Tres discriminante</h4>
+          <p>Plus une modalite est eloignee du centre, plus elle caracterise fortement un sous-groupe specifique d'individus. C'est elle qui "structure" l'axe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:20px;font-weight:600;">Comment nommer les axes</p>
+
+      <div class="definition-block" style="margin-bottom:20px;">
+        <p>Pour nommer un axe factoriel, examinez quelles <strong>modalites ont les coordonnees les plus elevees</strong> (en valeur absolue) sur cet axe. Ces modalites sont les contributeurs principaux — elles "expliquent" l'axe.</p>
+      </div>
+
+      <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:16px;">Exemple de nommage d'axes :</p>
+
+      <div class="card" style="margin-bottom:16px;padding:20px;">
+        <div class="card-title">Axe 1</div>
+        <p>Modalites fortes : Attaquant (+), Puissance (+), Athletique (+) vs Passeur (-), Technique (-), Elance (-)</p>
+        <p style="margin-top:10px;color:var(--gold-light);">→ Nommer : "Opposition Puissance / Technique"</p>
+      </div>
+
+      <div class="card" style="padding:20px;">
+        <div class="card-title">Axe 2</div>
+        <p>Modalites fortes : Expert (+), plus de 4 ans (+) vs Debutant (-), moins de 2 ans (-)</p>
+        <p style="margin-top:10px;color:var(--gold-light);">→ Nommer : "Gradient d'experience"</p>
+      </div>
+
+      <div class="insight" style="margin-top:20px;">
+        <span class="insight-label">Qualite de representation — Cos2</span>
+        Une modalite peut etre mal representee sur le plan 2D. La statistique <em>cos2</em> indique cette qualite : proche de 1 = bien representee, proche de 0 = distortion importante — verifier l'axe 3.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAISON -->
+<section id="comparaison">
+  <p class="section-label">06 — Comparaison</p>
+  <h2 class="section-title">Quand utiliser l'ACM ?</h2>
+  <p class="section-intro">L'ACM n'est pas universelle. Voici comment la positionner parmi les methodes d'analyse factorielle, et quand elle est le bon choix.</p>
+
+  <table class="comparison-table" style="margin-bottom:40px;">
+    <thead>
+      <tr>
+        <th>Methode</th>
+        <th>Type de variables</th>
+        <th>Objectif principal</th>
+        <th>Exemple typique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ACP</td><td>Quantitatives uniquement</td><td>Reduire dimensions, identifier facteurs</td><td>Taille, poids, VO2max, vitesse</td></tr>
+      <tr class="highlight-row"><td>ACM</td><td>Qualitatives (3+ variables)</td><td>Associations entre categories, profils types</td><td>Poste, morphologie, style de jeu, niveau</td></tr>
+      <tr><td>AFC</td><td>2 variables qualitatives</td><td>Association entre exactement 2 variables</td><td>Sexe x sport pratique</td></tr>
+      <tr><td>AFDM</td><td>Mixte (quanti + quali)</td><td>Analyse de donnees heterogenes</td><td>Taille + poids + poste + niveau</td></tr>
+      <tr><td>Clustering</td><td>Tout type</td><td>Creer des groupes homogenes</td><td>Segmentation post-ACM</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent-teal);margin-bottom:16px;font-weight:600;">Privilegier l'ACM si...</p>
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>Variables principalement qualitatives</h4><p>La majorite de vos donnees sont des categories, des reponses a choix multiples ou des variables ordinales traitees comme des categories.</p></div>
+      </div>
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>Objectif exploratoire</h4><p>Vous cherchez a comprendre la structure des donnees, pas encore a predire un resultat ou tester une hypothese specifique.</p></div>
+      </div>
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>3 variables ou plus</h4><p>L'AFC suffit pour 2 variables. L'ACM prend tout son interet a partir de 3 variables qualitatives simultanees.</p></div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent-rose);margin-bottom:16px;font-weight:600;">Workflow recommande</p>
+      <div class="scenario-box" style="padding:28px;">
+        <div class="scenario-title">ACM + Clustering : l'association optimale</div>
+        <p><strong>Etape 1 — ACM</strong> : Reduire les dimensions, visualiser les associations, identifier les axes structurants.</p>
+        <p><strong>Etape 2 — Clustering (k-means)</strong> : Appliquer un clustering sur les coordonnees factorielles de l'ACM pour creer des groupes formels.</p>
+        <p><strong>Etape 3 — Caracterisation</strong> : Nommer les clusters par leurs modalites dominantes et valider avec la connaissance terrain.</p>
+        <p style="margin-top:16px;font-size:0.82rem;color:var(--slate-light);">Cette approche combinee est la pratique standard en analyse de donnees sportives et marketing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERREURS -->
+<section id="erreurs">
+  <p class="section-label">07 — Erreurs et Bonnes Pratiques</p>
+  <h2 class="section-title">Ce qu'il faut eviter</h2>
+  <p class="section-intro">Connaître les pieges les plus frequents permet de les anticiper — et de rassurer votre audience sur la rigueur de votre demarche.</p>
+
+  <div class="grid-2" style="margin-bottom:40px;">
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent-rose);margin-bottom:16px;font-weight:600;">Erreurs frequentes</p>
+
+      <div class="warn-block">
+        <h4>Trop de modalites par variable</h4>
+        <p>Au-dela de 10 modalites par variable, le graphique devient illisible. Regroupez les categories rares en une seule modalite "Autres" ou "Divers".</p>
+      </div>
+
+      <div class="warn-block">
+        <h4>Effectifs trop faibles par modalite</h4>
+        <p>Moins de 5 individus par modalite entraine une instabilite statistique. La regle : n total > 10 x nombre total de modalites.</p>
+      </div>
+
+      <div class="warn-block">
+        <h4>Interpretation causale</h4>
+        <p>L'ACM montre des associations, jamais des causes. "Attaquant" et "Puissance" vont ensemble dans les donnees — cela ne signifie pas qu'etre Attaquante "rend" Puissante.</p>
+      </div>
+
+      <div class="warn-block">
+        <h4>Modalites tres desequilibrees</h4>
+        <p>Si 95% des individus ont la meme modalite (ex: tous Droitiers), cette variable domine artificiellement les axes sans apporter d'information utile. La retirer ou la reponderer.</p>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent-teal);margin-bottom:16px;font-weight:600;">Bonnes pratiques systematiques</p>
+
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>Verifier la regle d'effectif</h4><p>n total > 10 x nombre total de modalites avant de lancer l'ACM.</p></div>
+      </div>
+
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>Examiner l'inertie en priorite</h4><p>Si les axes 1+2 expliquent moins de 25% de l'inertie, la representation 2D est insuffisante — ajouter l'axe 3 ou revoir les variables.</p></div>
+      </div>
+
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>Valider avec la connaissance terrain</h4><p>Un profil statistique qui ne fait pas sens sur le terrain merite investigation. L'ACM est exploratoire — la validation experte reste indispensable.</p></div>
+      </div>
+
+      <div class="rule-block ok" style="margin-bottom:12px;">
+        <div><h4>Documenter les choix methodologiques</h4><p>Regroupements de categories, variables exclues, seuils retenus : chaque decision methodologique doit etre tracee et justifiable.</p></div>
+      </div>
+
+      <div class="rule-block ok">
+        <div><h4>Combiner avec d'autres methodes</h4><p>L'ACM seule est rarement suffisante. La combiner avec clustering, regression, ou arbres de decision renforce considerablement la valeur analytique.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MNEMONIC -->
+  <hr>
+  <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:24px;font-weight:600;">Mnemonique pour retenir l'ACM — Q.U.A.L.I.T.E.S</p>
+
+  <div class="mnemonic-grid">
+    <div class="mnemonic-cell"><span class="mnemonic-letter">Q</span><span class="mnemonic-word">Qualitatives</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">U</span><span class="mnemonic-word">Unite chi-deux</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">A</span><span class="mnemonic-word">Axes factoriels</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">L</span><span class="mnemonic-word">Lecture simultanee</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">I</span><span class="mnemonic-word">Inertie expliquee</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">T</span><span class="mnemonic-word">Tableau disjonctif</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">E</span><span class="mnemonic-word">Equivalent ACP</span></div>
+    <div class="mnemonic-cell"><span class="mnemonic-letter">S</span><span class="mnemonic-word">Segmentation</span></div>
+  </div>
+</section>
+
+<!-- SYNTHESE -->
+<section style="background:var(--navy-mid);">
+  <p class="section-label">Synthese</p>
+  <h2 class="section-title">En une page — tout ce qu'il faut retenir</h2>
+
+  <div class="grid-3">
+    <div class="definition-block" style="margin:0;">
+      <p><strong>Ce que c'est :</strong> Une methode qui transforme des tableaux de categories en graphiques visuels revelant profils types et associations cachees.</p>
+    </div>
+    <div class="definition-block" style="margin:0;">
+      <p><strong>Ce qu'elle fait :</strong> Tableau disjonctif → Distance chi-deux → Axes factoriels → Graphique simultane (individus + modalites).</p>
+    </div>
+    <div class="definition-block" style="margin:0;">
+      <p><strong>Ce qu'elle ne fait pas :</strong> Elle ne predit pas. Elle ne prouve pas de causalite. Elle est exploratoire, pas confirmatoire.</p>
+    </div>
+  </div>
+
+  <div class="insight" style="margin-top:30px;">
+    <span class="insight-label">L'essentiel en une phrase</span>
+    L'ACM prend un tableau complexe de categories et le transforme en une carte visuelle ou les ressemblances et differences entre individus deviennent immediatement lisibles — permettant de prendre des decisions concretes en recrutement, entraînement ou strategie.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">ACM — Guide de Presentation</div>
+  <div class="footer-meta">
+    Ilias — Master TDTS, Universite Hassan Premier<br>
+    Volleyball U18, FUS Rabat — Mai 2026
+  </div>
+</footer>
+
+<script>
+  // Animate inertia bars on scroll
+  const bars = document.querySelectorAll('.inertia-fill');
+  const originalWidths = [];
+  bars.forEach(bar => {
+    originalWidths.push(bar.style.width);
+    bar.style.width = '0%';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        bars.forEach((bar, i) => {
+          setTimeout(() => { bar.style.width = originalWidths[i]; }, i * 200);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (bars.length > 0) observer.observe(bars[0].closest('section') || document.body);
+</script>
+
+</body>
+</html>
